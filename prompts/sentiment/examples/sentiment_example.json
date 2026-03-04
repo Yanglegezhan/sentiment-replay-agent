@@ -1,0 +1,79 @@
+{
+  "input": {
+    "sentiment_data": [
+      {"trading_date": "2024-01-10", "market_coefficient": 142.3, "ultra_short_sentiment": 78.5, "loss_effect": 85.2},
+      {"trading_date": "2024-01-11", "market_coefficient": 155.8, "ultra_short_sentiment": 82.1, "loss_effect": 72.3},
+      {"trading_date": "2024-01-12", "market_coefficient": 158.2, "ultra_short_sentiment": 85.6, "loss_effect": 68.5},
+      {"trading_date": "2024-01-15", "market_coefficient": 162.5, "ultra_short_sentiment": 88.3, "loss_effect": 62.1},
+      {"trading_date": "2024-01-16", "market_coefficient": 165.8, "ultra_short_sentiment": 92.5, "loss_effect": 58.3},
+      {"trading_date": "2024-01-17", "market_coefficient": 168.2, "ultra_short_sentiment": 95.2, "loss_effect": 55.8},
+      {"trading_date": "2024-01-18", "market_coefficient": 172.5, "ultra_short_sentiment": 98.6, "loss_effect": 52.3},
+      {"trading_date": "2024-01-19", "market_coefficient": 175.8, "ultra_short_sentiment": 102.3, "loss_effect": 48.5},
+      {"trading_date": "2024-01-22", "market_coefficient": 178.5, "ultra_short_sentiment": 105.8, "loss_effect": 45.2},
+      {"trading_date": "2024-01-23", "market_coefficient": 182.3, "ultra_short_sentiment": 110.2, "loss_effect": 42.8},
+      {"trading_date": "2024-01-24", "market_coefficient": 185.6, "ultra_short_sentiment": 115.3, "loss_effect": 40.5},
+      {"trading_date": "2024-01-25", "market_coefficient": 188.2, "ultra_short_sentiment": 118.5, "loss_effect": 38.2},
+      {"trading_date": "2024-01-26", "market_coefficient": 190.5, "ultra_short_sentiment": 122.8, "loss_effect": 36.5},
+      {"trading_date": "2024-01-29", "market_coefficient": 192.8, "ultra_short_sentiment": 125.2, "loss_effect": 35.8},
+      {"trading_date": "2024-01-30", "market_coefficient": 195.2, "ultra_short_sentiment": 128.5, "loss_effect": 34.2}
+    ],
+    "latest_vs_yesterday": {
+      "market_coefficient": {"latest": 195.2, "yesterday": 192.8, "change_pct": 1.24},
+      "ultra_short_sentiment": {"latest": 128.5, "yesterday": 125.2, "change_pct": 2.64},
+      "loss_effect": {"latest": 34.2, "yesterday": 35.8, "change_pct": -4.47}
+    },
+    "market_details": {
+      "trading_date": "2024-01-30",
+      "index_change": 1.35,
+      "limit_up_count": 65,
+      "max_consecutive": 6,
+      "blown_limit_up_rate": 12.5
+    }
+  },
+  "output": {
+    "cycle_nodes": [
+      {
+        "trading_date": "2024-01-10",
+        "node_type": "冰冰点",
+        "description": "亏钱效应达到85.2，显著高于大盘系数（142.3）和超短情绪（78.5），三线同时处于低位，市场恐慌情绪浓厚",
+        "key_indicators": {
+          "market_coefficient": 142.3,
+          "ultra_short_sentiment": 78.5,
+          "loss_effect": 85.2
+        },
+        "confidence": "高"
+      },
+      {
+        "trading_date": "2024-01-11",
+        "node_type": "冰冰点次日修复",
+        "description": "大盘系数率先反弹至155.8，超短情绪跟随至82.1，亏钱效应回落至72.3，大盘领先修复",
+        "key_indicators": {
+          "market_coefficient": 155.8,
+          "ultra_short_sentiment": 82.1,
+          "loss_effect": 72.3
+        },
+        "confidence": "高"
+      },
+      {
+        "trading_date": "2024-01-18",
+        "node_type": "修复后分歧",
+        "description": "大盘系数与超短情绪开始分化，大盘系数172.5，超短情绪98.6，出现第二买点特征",
+        "key_indicators": {
+          "market_coefficient": 172.5,
+          "ultra_short_sentiment": 98.6,
+          "loss_effect": 52.3
+        },
+        "confidence": "中"
+      }
+    ],
+    "current_stage": "共振高潮前期",
+    "stage_position": "周期演绎顺序第4阶段，大盘系数与超短情绪同步上涨，进入共振阶段",
+    "money_making_score": 85,
+    "divergence_analysis": "当前大盘系数（195.2）与超短情绪（128.5）保持同步上涨，未出现明显背离。从环比数据看，大盘系数环比+1.24%，超短情绪环比+2.64%，情绪略强于大盘，但仍属于健康的共振状态。亏钱效应持续下降至34.2（环比-4.47%），说明市场赚钱效应良好。",
+    "detail_analysis": "最高板为6连板，连板梯队完整，说明市场情绪高涨。昨日涨停今日平均表现良好，溢价充足。炸板率仅12.5%，处于低位，说明市场分歧较小，一致性强。新增百日新高个股数量增加，说明市场广度良好。从环比数据看，三线指标均向好，特别是超短情绪环比+2.64%，显示市场情绪加速升温。",
+    "strategy_suggestion": "当前处于共振高潮前期，市场情绪高涨，赚钱效应良好。建议重仓参与，重点关注连板股和新高股。但需警惕共振高潮后的退潮风险，一旦出现大盘与情绪背离，或炸板率快速上升，应及时减仓。",
+    "position_advice": "重仓",
+    "risk_warning": "1. 共振高潮后可能快速进入退潮阶段；2. 连板高度已达6板，需警惕高位风险；3. 市场情绪过热，注意控制仓位和止盈",
+    "next_node_prediction": "如果大盘系数与超短情绪继续同步上涨，将进入共振高潮阶段。关键触发条件：超短情绪突破130，大盘系数突破200。如果出现大盘上涨但情绪回落，或炸板率快速上升，则可能直接进入退潮阶段。"
+  }
+}
