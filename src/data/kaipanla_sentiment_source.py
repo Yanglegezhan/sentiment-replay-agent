@@ -153,9 +153,12 @@ class KaipanlaSentimentSource:
                     yesterday_limit_up_performance = 0.0
                     yesterday_blown_performance = 0.0
                 
-                # 获取连板梯队分布数据
+                # 获取连板梯队统计数据（使用get_limit_up_ladder获取统计数字）
+                ladder_df = self.crawler.get_limit_up_ladder(date_str)
+                consecutive_limit_up, max_consecutive = self._parse_ladder_stats(ladder_df)
+
+                # 获取详细连板股票列表（使用get_market_limit_up_ladder获取具体股票）
                 ladder_data = self.crawler.get_market_limit_up_ladder(date_str, timeout=self.timeout)
-                consecutive_limit_up, max_consecutive = self._parse_consecutive_limit_up(ladder_data)
                 
                 # 获取最高板个股信息（从专门的连板API，包含题材和概念）
                 consecutive_data = self.crawler.get_consecutive_limit_up(date_str, timeout=self.timeout)
@@ -397,7 +400,54 @@ class KaipanlaSentimentSource:
                     
             except (ValueError, TypeError):
                 continue
-        
+
+        return consecutive_limit_up, max_consecutive
+
+    def _parse_ladder_stats(
+        self,
+        ladder_df: pd.DataFrame
+    ) -> Tuple[Dict[int, int], int]:
+        """解析连板梯队统计数据
+
+        从get_limit_up_ladder返回的DataFrame中提取连板家数分布和最高板。
+        这是准确的统计数据（如：一板66家、二板4家等）。
+
+        Args:
+            ladder_df: get_limit_up_ladder返回的DataFrame
+
+        Returns:
+            (连板家数分布, 最高板)
+        """
+        consecutive_limit_up = {}
+        max_consecutive = 0
+
+        if ladder_df is None or ladder_df.empty:
+            return consecutive_limit_up, max_consecutive
+
+        try:
+            # 提取各板数量（注意：DataFrame列名是中文）
+            first_board = int(ladder_df['一板'].iloc[0]) if '一板' in ladder_df.columns else 0
+            second_board = int(ladder_df['二板'].iloc[0]) if '二板' in ladder_df.columns else 0
+            third_board = int(ladder_df['三板'].iloc[0]) if '三板' in ladder_df.columns else 0
+            high_board = int(ladder_df['高度板'].iloc[0]) if '高度板' in ladder_df.columns else 0
+
+            # 构建连板分布字典
+            if first_board > 0:
+                consecutive_limit_up[1] = first_board
+            if second_board > 0:
+                consecutive_limit_up[2] = second_board
+                max_consecutive = max(max_consecutive, 2)
+            if third_board > 0:
+                consecutive_limit_up[3] = third_board
+                max_consecutive = max(max_consecutive, 3)
+            if high_board > 0:
+                # 高度板通常指4板及以上，这里设为4板
+                consecutive_limit_up[4] = high_board
+                max_consecutive = max(max_consecutive, 4)
+
+        except (ValueError, TypeError, KeyError) as e:
+            print(f"解析连板统计数据失败: {e}")
+
         return consecutive_limit_up, max_consecutive
     
     def _get_max_consecutive_info(
@@ -993,9 +1043,10 @@ class KaipanlaSentimentSource:
             
             # 3. 获取实时连板梯队数据 ⭐⭐
             print(f"    [3/8] 获取实时连板梯队...")
-            ladder_data = self.crawler.get_market_limit_up_ladder(date=None, timeout=self.timeout)
-            consecutive_limit_up, max_consecutive = self._parse_consecutive_limit_up(ladder_data)
-            print(f"    ✓ 最高板:{max_consecutive}连板")
+            # 使用get_limit_up_ladder获取准确的统计数据（一板66家等）
+            ladder_df = self.crawler.get_limit_up_ladder(date=date_str)
+            consecutive_limit_up, max_consecutive = self._parse_ladder_stats(ladder_df)
+            print(f"    ✓ 连板分布: {consecutive_limit_up}, 最高板:{max_consecutive}连板")
             
             # 4. 获取最高板个股信息（完整题材）⭐⭐
             print(f"    [4/8] 获取最高板题材信息...")
